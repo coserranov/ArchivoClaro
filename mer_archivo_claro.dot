@@ -1,0 +1,51 @@
+digraph MER {
+  graph [rankdir=LR, fontname="Helvetica", bgcolor="white", pad=0.3, nodesep=0.6, ranksep=1.1, label="Archivo Claro · Modelo entidad-relación (3FN)", labelloc=t, fontsize=18];
+  node  [shape=plain, fontname="Helvetica", fontsize=11];
+  edge  [fontname="Helvetica", fontsize=10, color="#1f4e5f"];
+
+  institucion [label=<
+   <table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#1f4e5f" colspan="2"><font color="white"><b>institucion</b></font></td></tr>
+    <tr><td align="left"><b>codigo</b></td><td align="left">CHAR(7) PK</td></tr>
+    <tr><td align="left">nombre</td><td align="left">VARCHAR(100) NN UQ</td></tr>
+   </table>>];
+
+  estado [label=<
+   <table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#1f4e5f" colspan="2"><font color="white"><b>estado</b></font></td></tr>
+    <tr><td align="left"><b>id_estado</b></td><td align="left">TINYINT PK</td></tr>
+    <tr><td align="left">nombre</td><td align="left">VARCHAR(20) NN UQ</td></tr>
+   </table>>];
+
+  trabajo [label=<
+   <table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#c8963e" colspan="2"><font color="white"><b>trabajo</b></font></td></tr>
+    <tr><td align="left"><b>codigo</b></td><td align="left">CHAR(8) PK</td></tr>
+    <tr><td align="left">descripcion</td><td align="left">VARCHAR(200) NN</td></tr>
+    <tr><td align="left">fecha_registro</td><td align="left">DATE NN</td></tr>
+    <tr><td align="left">id_estado</td><td align="left">TINYINT FK NN</td></tr>
+    <tr><td align="left">codigo_institucion</td><td align="left">CHAR(7) FK NN</td></tr>
+   </table>>];
+
+  fotografia [label=<
+   <table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#4f7f8c" colspan="2"><font color="white"><b>fotografia</b></font></td></tr>
+    <tr><td align="left"><b>codigo_trabajo</b></td><td align="left">CHAR(8) PK, FK</td></tr>
+    <tr><td align="left">cantidad_imagenes</td><td align="left">SMALLINT NN (1-500)</td></tr>
+    <tr><td align="left">resolucion_dpi</td><td align="left">SMALLINT NN (300/600/1200)</td></tr>
+    <tr><td align="left">color</td><td align="left">BOOLEAN NN</td></tr>
+   </table>>];
+
+  documento_encuadernado [label=<
+   <table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#4f7f8c" colspan="2"><font color="white"><b>documento_encuadernado</b></font></td></tr>
+    <tr><td align="left"><b>codigo_trabajo</b></td><td align="left">CHAR(8) PK, FK</td></tr>
+    <tr><td align="left">paginas</td><td align="left">SMALLINT NN (1-500)</td></tr>
+    <tr><td align="left">conservacion</td><td align="left">VARCHAR(10) NN (Normal/Delicada)</td></tr>
+   </table>>];
+
+  institucion -> trabajo [label="solicita\n1 : N", arrowhead=crow, arrowtail=tee, dir=both];
+  estado -> trabajo [label="clasifica\n1 : N", arrowhead=crow, arrowtail=tee, dir=both];
+  trabajo -> fotografia [label="es una\n1 : 0..1", arrowhead=teeodot, arrowtail=tee, dir=both];
+  trabajo -> documento_encuadernado [label="es un\n1 : 0..1", arrowhead=teeodot, arrowtail=tee, dir=both];
+}
