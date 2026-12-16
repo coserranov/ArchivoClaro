@@ -5,6 +5,12 @@ Aplicación de escritorio JavaFX (MVC) con patrón DAO/Repository y persistencia
 
 **Variante elegida:** regla **R1 · Avance de estado** (el docente permitió elegirla). Los requisitos de interfaz I1 a I4 están todos implementados.
 
+## Integrantes
+-  Constanza Serrano (coserranov)
+-  Camila Maureira (camiimcc)
+
+- **Repositorio**: https://github.com/coserranov/ArchivoClaro
+
 ## Cómo ejecutar
 
 1. **Iniciar MySQL**: abrir el XAMPP Control Panel y apretar **Start** en la fila MySQL (Apache solo hace falta para phpMyAdmin).
@@ -78,12 +84,3 @@ La regla activa es **R1**. Las otras tres quedan programadas pero desactivadas; 
 - **R3** máximo 8 trabajos activos (no Cerrados) por tipo.
 - **R4** 10 % de descuento a cada trabajo de una institución con 3 o más; se recalcula en cada operación y la tabla lo marca con "(−10 %)".
 
-## Trabajo con Git (sugerencia)
-
-```
-git init && git add . && git commit -m "Estructura inicial del proyecto Maven JavaFX"
-git branch -M main && git remote add origin <URL> && git push -u origin main
-```
-Invitar al docente como colaborador el mismo día. Cada integrante trabaja en su rama (`feature/modelo`, `feature/dao-mysql`, `feature/vistas`, …), hace commits pequeños con mensajes descriptivos desde su propia cuenta y los integra a `main` con pull request. La rúbrica pide al menos 10 commits repartidos en el período y de ambos integrantes.
-
-Entrega en AVA: ZIP del proyecto **con la carpeta `.git`**, sin `target/`, junto al script SQL y el MER (ya están en `sql/` y `docs/`).
