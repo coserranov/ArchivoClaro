@@ -1,0 +1,20 @@
+# Compilación y dependencias (no van en el ZIP de entrega)
+target/
+build/
+out/
+bin/
+*.class
+
+# IDE
+.idea/
+*.iml
+.vscode/
+nbproject/private/
+nb-configuration.xml
+.settings/
+.classpath
+.project
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
