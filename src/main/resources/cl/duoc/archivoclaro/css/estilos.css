@@ -1,0 +1,214 @@
+/* =====================================================================
+   Archivo Claro - hoja de estilos propia (RF7)
+   Tema (I1): tonos de archivo y papel antiguo -> fondo pergamino,
+   azul petróleo de carpeta de archivo y acento ocre de sello.
+   ===================================================================== */
+
+.root {
+    -color-fondo: #f6f1e7;
+    -color-papel: #fffdf8;
+    -color-primario: #1f4e5f;
+    -color-primario-oscuro: #163a47;
+    -color-acento: #c8963e;
+    -color-texto: #2b2b2b;
+    -color-suave: #6b6457;
+    -color-borde: #d9cfbd;
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-text-fill: -color-texto;
+}
+
+.raiz {
+    -fx-background-color: -color-fondo;
+}
+
+/* ---------- Encabezado ---------- */
+.encabezado {
+    -fx-background-color: linear-gradient(to right, -color-primario-oscuro, -color-primario);
+    -fx-padding: 16 22 16 22;
+    -fx-border-color: transparent transparent -color-acento transparent;
+    -fx-border-width: 0 0 4 0;
+}
+.titulo-app {
+    -fx-text-fill: #fffdf8;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+.subtitulo-app {
+    -fx-text-fill: #d6e4e8;
+}
+.etiqueta-regla {
+    -fx-text-fill: #f1d9a8;
+    -fx-font-size: 11px;
+    -fx-padding: 4 0 0 0;
+}
+
+/* ---------- Indicadores permanentes (I4) ---------- */
+.indicador {
+    -fx-background-color: rgba(255, 253, 248, 0.12);
+    -fx-background-radius: 8;
+    -fx-border-color: rgba(241, 217, 168, 0.6);
+    -fx-border-radius: 8;
+    -fx-padding: 8 18 8 18;
+    -fx-min-width: 150;
+}
+.indicador-titulo {
+    -fx-text-fill: #d6e4e8;
+    -fx-font-size: 11px;
+}
+.indicador-valor {
+    -fx-text-fill: #fffdf8;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+/* ---------- Barra de búsqueda y acciones ---------- */
+.barra-busqueda {
+    -fx-background-color: -color-papel;
+    -fx-background-radius: 6;
+    -fx-border-color: -color-borde;
+    -fx-border-radius: 6;
+    -fx-padding: 8 12 8 12;
+}
+.barra-acciones {
+    -fx-background-color: #efe7d8;
+    -fx-padding: 10 18 12 18;
+    -fx-border-color: -color-borde transparent transparent transparent;
+}
+.texto-suave {
+    -fx-text-fill: -color-suave;
+    -fx-font-size: 11px;
+}
+
+/* ---------- Botones ---------- */
+.button {
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+    -fx-padding: 6 14 6 14;
+}
+.boton-primario {
+    -fx-background-color: -color-primario;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.boton-primario:hover {
+    -fx-background-color: -color-primario-oscuro;
+}
+.boton-secundario {
+    -fx-background-color: -color-papel;
+    -fx-border-color: -color-primario;
+    -fx-border-radius: 5;
+    -fx-text-fill: -color-primario;
+}
+.boton-secundario:hover {
+    -fx-background-color: #e6eef0;
+}
+.boton-peligro {
+    -fx-background-color: #9c3b2e;
+    -fx-text-fill: white;
+}
+.boton-peligro:hover {
+    -fx-background-color: #7d2d22;
+}
+.button:disabled {
+    -fx-opacity: 0.45;
+}
+
+/* ---------- Campos ---------- */
+.text-field, .text-area, .combo-box, .date-picker {
+    -fx-background-radius: 4;
+}
+.text-field:focused, .text-area:focused, .combo-box:focused {
+    -fx-focus-color: -color-acento;
+    -fx-faint-focus-color: rgba(200, 150, 62, 0.25);
+}
+.campo-bloqueado {
+    -fx-background-color: #ece6da;
+    -fx-text-fill: -color-suave;
+}
+
+/* ---------- Tabla ---------- */
+.table-view {
+    -fx-background-color: -color-papel;
+    -fx-border-color: -color-borde;
+    -fx-table-cell-border-color: #ece4d4;
+}
+.table-view .column-header {
+    -fx-background-color: #e9dfcc;
+}
+.table-view .column-header .label {
+    -fx-text-fill: -color-primario-oscuro;
+    -fx-font-weight: bold;
+}
+.columna-valor {
+    -fx-alignment: CENTER_RIGHT;
+}
+
+/* ---------- Estado visible en la tabla (I2) ---------- */
+.table-row-cell.estado-registrado { -fx-background-color: #e8f1f8; }
+.table-row-cell.estado-en-proceso { -fx-background-color: #fdf0d5; }
+.table-row-cell.estado-listo      { -fx-background-color: #e3f2e1; }
+.table-row-cell.estado-cerrado    { -fx-background-color: #e4e1db; }
+.table-row-cell.estado-cerrado .table-cell {
+    -fx-text-fill: #7a7468;
+    -fx-font-style: italic;
+}
+.table-row-cell .table-cell {
+    -fx-text-fill: -color-texto;
+}
+.table-row-cell:selected,
+.table-row-cell.estado-registrado:selected,
+.table-row-cell.estado-en-proceso:selected,
+.table-row-cell.estado-listo:selected,
+.table-row-cell.estado-cerrado:selected {
+    -fx-background-color: -color-primario;
+}
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: white;
+}
+
+/* Leyenda de estados */
+.leyenda {
+    -fx-padding: 2 10 2 10;
+    -fx-background-radius: 10;
+    -fx-font-size: 11px;
+    -fx-border-color: -color-borde;
+    -fx-border-radius: 10;
+}
+.leyenda-registrado { -fx-background-color: #e8f1f8; }
+.leyenda-en-proceso { -fx-background-color: #fdf0d5; }
+.leyenda-listo      { -fx-background-color: #e3f2e1; }
+.leyenda-cerrado    { -fx-background-color: #e4e1db; -fx-font-style: italic; }
+
+/* ---------- Formulario ---------- */
+.titulo-formulario {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-primario-oscuro;
+}
+.seccion {
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-primario;
+}
+.panel-tipo {
+    -fx-background-color: -color-papel;
+    -fx-background-radius: 6;
+    -fx-border-color: -color-borde;
+    -fx-border-radius: 6;
+    -fx-padding: 10;
+}
+.panel-tipo:disabled {
+    -fx-opacity: 0.4;
+}
+.valor-estimado {
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-primario-oscuro;
+}
+
+/* ---------- Diálogos ---------- */
+.dialog-pane {
+    -fx-background-color: -color-fondo;
+}
+.dialog-pane .header-panel {
+    -fx-background-color: #e9dfcc;
+}
